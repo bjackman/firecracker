@@ -108,10 +108,7 @@ fn fault_all(uffd_handler: &mut UffdHandler, fault_addr: *mut libc::c_void) {
                 {
                     assert_eq!(written, region.size - uffd_handler.page_size);
                 }
-                // We skip the serve_pf() call in case 1) described above
-                if written < region.size {
-                    uffd_handler.serve_pf(fault_addr.cast(), uffd_handler.page_size);
-                }
+                uffd_handler.serve_pf(fault_addr.cast(), uffd_handler.page_size);
             }
         }
     }
